@@ -15,7 +15,7 @@ namespace Game10003
         int playerSize = 50;
         float playerGravity = 0.35f;
         float playerJumpSpeed = 10f;
-        
+
         // Ground 
         const int groundY = 400;
 
@@ -39,6 +39,8 @@ namespace Game10003
         {
             Window.ClearBackground(Color.OffWhite);
             DrawGround();
+            HandleSpikeEnable();
+            HandleSpikes();
             HandlePlayer();
         }
 
@@ -69,9 +71,7 @@ namespace Game10003
             if (Input.IsKeyboardKeyDown(KeyboardInput.Space))
             {
                 playerVelocity = new Vector2(playerVelocity.X, -playerJumpSpeed);
-            HandleSpikeEnable();
-            Console.WriteLine(spikeWaitTime);
-            HandleSpikes();
+            }
         }
 
         void HandleSpikeEnable()
@@ -86,7 +86,7 @@ namespace Game10003
                         break;
                     }
                 }
-                
+
                 spikeWaitTime = Random.Float(minSpikeWaitTime, maxSpikeWaitTime);
             }
 
@@ -98,12 +98,12 @@ namespace Game10003
             for (int i = 0; i < spikes.Length; i++)
             {
                 // Spike isnt active
-                if (!spikes[i].active) 
+                if (!spikes[i].active)
                 {
                     spikes[i].position = new Vector2(800, groundY);
-                    continue; 
+                    continue;
                 }
-                
+
                 // Spike is off screen
                 if (spikes[i].position.X + spikes[i].spikeSize < 0)
                 {
@@ -118,7 +118,7 @@ namespace Game10003
 
         void ResetSpikes()
         {
-            for (int i = 0;i < spikes.Length;i++)
+            for (int i = 0; i < spikes.Length; i++)
             {
                 spikes[i] = new Spike(spikeStartPositon);
             }
@@ -145,6 +145,5 @@ namespace Game10003
             Draw.FillColor = Color.Black;
             Draw.Triangle(position, position + new Vector2(spikeSize / 2, -spikeSize), position + new Vector2(spikeSize, 0));
         }
-
     }
 }
