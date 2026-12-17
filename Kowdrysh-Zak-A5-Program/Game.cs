@@ -10,6 +10,8 @@ namespace Game10003
     public class Game
     {
         // Player
+        float score = 0f;
+
         Vector2 playerPosition = new Vector2(200, 380);
         Vector2 playerVelocity = new Vector2(0, 0);
         int playerSize = 50;
@@ -42,12 +44,20 @@ namespace Game10003
             HandleSpikeEnable();
             HandleSpikes();
             HandlePlayer();
+            HandleScore();
+        }
+
+        void HandleScore()
+        {
+            score += Time.DeltaTime;
+            Text.Draw($"Score: {(int)score}", 0, 0);
         }
 
         void ResetGame() 
         {
             ResetSpikes();
             
+            score = 0f;
             playerPosition = new Vector2(200, 380);
             playerVelocity = new Vector2(0, 0);
         }
