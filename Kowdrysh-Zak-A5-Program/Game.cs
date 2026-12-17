@@ -49,14 +49,16 @@ namespace Game10003
 
         void HandleScore()
         {
+            // Add time to score and draw it
             score += Time.DeltaTime;
             Text.Draw($"Score: {(int)score}", 0, 0);
         }
 
-        void ResetGame() 
+        void ResetGame()
         {
+            // Reset spikes, score, and player back to start
             ResetSpikes();
-            
+
             score = 0f;
             playerPosition = new Vector2(200, 380);
             playerVelocity = new Vector2(0, 0);
@@ -94,6 +96,7 @@ namespace Game10003
 
         void HandleSpikeEnable()
         {
+            // Turn on an inactive spike when timer runs out
             if (spikeWaitTime <= 0f)
             {
                 for (int i = 0; i < spikes.Length; i++)
@@ -105,9 +108,11 @@ namespace Game10003
                     }
                 }
 
+                // Pick random wait time before next spike
                 spikeWaitTime = Random.Float(minSpikeWaitTime, maxSpikeWaitTime);
             }
 
+            // Count down timer using frame time
             spikeWaitTime -= Time.DeltaTime;
         }
 
@@ -129,11 +134,13 @@ namespace Game10003
                     continue;
                 }
 
+                // Move spike left and draw it
                 spikes[i].position = new Vector2(spikes[i].position.X - spikeSpeed, spikes[i].position.Y);
                 spikes[i].DrawSpike();
 
+                // Check collision with player and reset if hit
                 if (playerPosition.X + playerSize >= spikes[i].position.X && // Right side of player is past left side of spike
-                   playerPosition.X <= spikes[i].position.X + spikes[i].position.X && // And left side of player is past right side of spike
+                   playerPosition.X <= spikes[i].position.X + spikes[i].spikeSize && // And left side of player is past right side of spike
                    playerPosition.Y + playerSize >= spikes[i].position.Y - spikes[i].spikeSize) // And bottom side of player is past top side of spike
                 {
                     ResetGame();
@@ -144,6 +151,7 @@ namespace Game10003
 
         void ResetSpikes()
         {
+            // Create fresh spike objects in the array
             for (int i = 0; i < spikes.Length; i++)
             {
                 spikes[i] = new Spike(spikeStartPositon);
@@ -152,6 +160,7 @@ namespace Game10003
 
         void DrawGround()
         {
+            // Draw ground rectangle
             Draw.LineSize = 0;
             Draw.FillColor = new Color(150, 75, 0);
             Draw.Rectangle(0, groundY, 800, 200);
@@ -160,14 +169,16 @@ namespace Game10003
 
     public class Spike
     {
+        // Spike position, size, and active state
         public Vector2 position;
-        public int spikeSize = 30;
+        public int spikeSize = 50;
         public bool active = false;
 
         public Spike(Vector2 position) { this.position = position; }
 
         public void DrawSpike()
         {
+            // Draw black triangle 
             Draw.FillColor = Color.Black;
             Draw.Triangle(position, position + new Vector2(spikeSize / 2, -spikeSize), position + new Vector2(spikeSize, 0));
         }
