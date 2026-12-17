@@ -32,7 +32,7 @@ namespace Game10003
         {
             Window.SetSize(800, 600);
             Window.TargetFPS = 60;
-            ResetSpikes();
+            ResetGame();
         }
 
         public void Update()
@@ -42,6 +42,14 @@ namespace Game10003
             HandleSpikeEnable();
             HandleSpikes();
             HandlePlayer();
+        }
+
+        void ResetGame() 
+        {
+            ResetSpikes();
+            
+            playerPosition = new Vector2(200, 380);
+            playerVelocity = new Vector2(0, 0);
         }
 
         void HandlePlayer()
@@ -113,6 +121,14 @@ namespace Game10003
 
                 spikes[i].position = new Vector2(spikes[i].position.X - spikeSpeed, spikes[i].position.Y);
                 spikes[i].DrawSpike();
+
+                if (playerPosition.X + playerSize >= spikes[i].position.X && // Right side of player is past left side of spike
+                   playerPosition.X <= spikes[i].position.X + spikes[i].position.X && // And left side of player is past right side of spike
+                   playerPosition.Y + playerSize >= spikes[i].position.Y - spikes[i].spikeSize) // And bottom side of player is past top side of spike
+                {
+                    ResetGame();
+                    break;
+                }
             }
         }
 
