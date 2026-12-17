@@ -1,6 +1,7 @@
 ﻿// Include code libraries you need below (use the namespace).
 using System;
 using System.Data;
+using System.Diagnostics;
 using System.Numerics;
 
 // The namespace your code is in.
@@ -12,23 +13,47 @@ namespace Game10003
         const int groundY = 400;
 
         // Spikes
+        float minSpikeWaitTime = 1f;
+        float maxSpikeWaitTime = 5f;
+        float spikeWaitTime = 0f;
+
         float spikeSpeed = 5f;
         Vector2 spikeStartPositon = new Vector2(800, groundY);
-        Spike[] spikes = new Spike[10];
+        Spike[] spikes = new Spike[15];
 
         public void Setup()
         {
             Window.SetSize(800, 600);
             Window.TargetFPS = 60;
             ResetSpikes();
-            spikes[1].active = true;
         }
 
         public void Update()
         {
             Window.ClearBackground(Color.OffWhite);
             DrawGround();
+            HandleSpikeEnable();
+            Console.WriteLine(spikeWaitTime);
             HandleSpikes();
+        }
+
+        void HandleSpikeEnable()
+        {
+            if (spikeWaitTime <= 0f)
+            {
+                for (int i = 0; i < spikes.Length; i++)
+                {
+                    if (spikes[i].active == false)
+                    {
+                        spikes[i].active = true;
+                        break;
+                    }
+                }
+                
+                spikeWaitTime = Random.Float(minSpikeWaitTime, maxSpikeWaitTime);
+            }
+
+            spikeWaitTime -= Time.DeltaTime;
         }
 
         void HandleSpikes()
@@ -45,18 +70,13 @@ namespace Game10003
                 // Spike is off screen
                 if (spikes[i].position.X + spikes[i].spikeSize < 0)
                 {
-                    DisableSpike(i);
+                    spikes[i].active = false;
                     continue;
                 }
 
                 spikes[i].position = new Vector2(spikes[i].position.X - spikeSpeed, spikes[i].position.Y);
                 spikes[i].DrawSpike();
             }
-        }
-
-        void DisableSpike(int index)
-        {
-            spikes[index].active = false;
         }
 
         void ResetSpikes()
